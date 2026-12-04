@@ -1895,7 +1895,7 @@ function O(a){
   L();
   if(a==='crm')CRM();
   else if(a==='project')PRJ();
-  else if(a==='ecommerce')SHP();
+  else if(a==='ecommerce'){shopTab='st1';SHP();}
 }
 
 // Theme Toggle
@@ -2450,6 +2450,7 @@ function TM(edit){
 }
 
 // E-COMMERCE
+let shopTab='st1';
 function SHP(){
   const p=D.shop.products,c=D.shop.cart;
   document.getElementById('ecommerceContainer').innerHTML=`
@@ -2462,9 +2463,9 @@ function SHP(){
       </div>
     </div>
     <div class="tabs">
-      <button class="tab active" id="st1">Products</button>
-      <button class="tab" id="st2">Cart</button>
-      <button class="tab" id="st3">Orders</button>
+      <button class="tab ${shopTab==='st1'?'active':''}" id="st1">Products</button>
+      <button class="tab ${shopTab==='st2'?'active':''}" id="st2">Cart</button>
+      <button class="tab ${shopTab==='st3'?'active':''}" id="st3">Orders</button>
     </div>
     <div class="stats">
       <div class="stat-card"><div class="stat-label">Products</div><div class="stat-value">${p.length}</div></div>
@@ -2472,7 +2473,7 @@ function SHP(){
       <div class="stat-card"><div class="stat-label">Cart Value</div><div class="stat-value">$${c.reduce((s,x)=>s+(x.price*x.qty),0).toFixed(2)}</div></div>
       <div class="stat-card"><div class="stat-label">Orders</div><div class="stat-value">${D.shop.orders.length}</div></div>
     </div>
-    <div id="st1c" class="tab-content active">
+    <div id="st1c" class="tab-content ${shopTab==='st1'?'active':''}">
       <div class="product-grid">
         ${p.length?p.map(x=>`
           <div class="product-card">
@@ -2489,7 +2490,7 @@ function SHP(){
         `).join(''):'<div style="text-align:center;padding:3rem">No products</div>'}
       </div>
     </div>
-    <div id="st2c" class="tab-content">
+    <div id="st2c" class="tab-content ${shopTab==='st2'?'active':''}">
       <div class="cart-container">
         <div class="cart-items">
           ${c.length?c.map(x=>`
@@ -2517,7 +2518,7 @@ function SHP(){
         </div>
       </div>
     </div>
-    <div id="st3c" class="tab-content">
+    <div id="st3c" class="tab-content ${shopTab==='st3'?'active':''}">
       <div class="card">
         <h3>Orders</h3>
         <div class="table-container">
@@ -2543,24 +2544,28 @@ function SHP(){
   document.getElementById('sBack').onclick=H;
   document.getElementById('sAdd').onclick=()=>PM();
   document.getElementById('sCart').onclick=()=>{
+    shopTab='st2';
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     document.getElementById('st2').classList.add('active');
     document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
     document.getElementById('st2c').classList.add('active');
   };
   document.getElementById('st1').onclick=()=>{
+    shopTab='st1';
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     document.getElementById('st1').classList.add('active');
     document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
     document.getElementById('st1c').classList.add('active');
   };
   document.getElementById('st2').onclick=()=>{
+    shopTab='st2';
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     document.getElementById('st2').classList.add('active');
     document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
     document.getElementById('st2c').classList.add('active');
   };
   document.getElementById('st3').onclick=()=>{
+    shopTab='st3';
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     document.getElementById('st3').classList.add('active');
     document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
